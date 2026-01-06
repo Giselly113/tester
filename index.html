@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llopes Imóveis</title>
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+  --primary:#000000;
+  --accent:#000000;
+  --success:#00c61e;
+  --danger:#dc3545;
+  --bg:#f7f9fb;
+  --card:#ffffff;
+  --muted:#001848;
+  --shadow:0 10px 30px rgb(0, 0, 0);
+  --radius:12px;
+  --btn-padding:12px 14px;
+  --max-width:1200px;
+}
+/* =========================================================
+   RESET / GLOBAL
+========================================================= */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Nunito",system-ui;
+  background:var(--bg);
+  color:#000;
+}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* =========================================================
+   HEADER / MENU
+========================================================= */
+.header{
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:fixed; /* fica sobre o hero */
+  top:0;
+  width:100%;
+  z-index:300;
+  background:transparent; /* TRANSPARENTE */
+  box-shadow:none;
+  transition:background .3s ease, box-shadow .3s ease;
+}
+.hero .brand-center{
+  background:rgba(255,255,255,.9);
+}
+
+.header.scrolled .brand-center{
+  background:transparent;
+  box-shadow:none;
+}
+
+
+/* ================================
+   LOGO ESQUERDA – PREMIUM
+================================ */
+.brand-center {
+  position: absolute;
+  left: 16px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* LOGO */
+.brand-center img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  /* qualidade e nitidez */
+  image-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+
+  /* destaque */
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.25),
+    inset 0 0 0 2px rgba(255,255,255,0.5);
+}
+@media (max-width: 768px) {
+  .brand-center img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-center {
+    left: 12px;
+    top: 8px;
+  }
+
+  .brand-center img {
+    width: 44px;
+    height: 44px;
+  }
+}
+/* ================================
+   LOGO – BRILHO SUAVE E ELEGANTE
+================================ */
+@keyframes logoSoftGlow {
+  0% {
+    box-shadow:
+      0 0 0 rgba(255,255,255,0),
+      0 8px 24px rgba(0,0,0,0.18);
+  }
+
+  100% {
+    box-shadow:
+      0 0 18px rgba(255,255,255,0.35),
+      0 8px 24px rgba(0,0,0,0.18);
+  }
+}
+
+.brand-center {
+  animation: logoSoftGlow 0.9s ease-out forwards;
+}
+
+
+
+/* ================================
+   MENU ESQUERDA
+================================ */
+.menu-toggle{
+  position:absolute;
+  left:18px;
+  font-size:34px;
+  cursor:pointer;
+  display:none;
+  user-select:none;
+}
+
+nav{
+  position:absolute;
+  right:18px;   /* AGORA DIREITA */
+  left:auto;
+  display:flex;
+  gap:22px;
+}
+
+nav a{
+  text-decoration:none;
+  font-weight:700;
+  color:#ffffff;
+  transition:.2s;
+}
+
+.menu-toggle{
+  position:absolute;
+  right:18px;
+  left:auto;
+  font-size:34px;
+  cursor:pointer;
+  display:none;
+  user-select:none;
+  color:#fff;
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+ @media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  nav{
+    display:none;
+    top:70px;
+    left:18px;
+    right:18px;
+    flex-direction:column;
+    background:#70acfa;
+    padding:14px;
+    border-radius:12px;
+    gap:16px;
+  }
+
+  nav.show{
+    display:flex;
+  }
+}
+.hero {
+  height: 65vh;
+  min-height: 420px;
+  background: url("https://i.postimg.cc/FKFTCxhb/Chat-GPT-Image-6-de-jan-de-2026-13-12-59.png") center/cover no-repeat;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+/* Overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1;
+}
+.hero {
+  position: relative;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px; /* espaço ENTRE texto e filtro */
+  z-index: 2;
+}
+
+.hero-text {
+  text-align: center;
+  color: #fff;
+}
+/* Desktop grande */
+.hero-text h2 {
+  font-size: 2.8rem;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+}
+
+/* Notebook / tablet */
+@media (max-width: 992px) {
+  .hero-text h2 {
+    font-size: 2.2rem;
+  }
+
+  .hero-text p {
+    font-size: 1.05rem;
+  }
+}
+
+/* Tablet / celular */
+@media (max-width: 768px) {
+  .hero-text h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+  }
+}
+
+/* Celulares pequenos */
+@media (max-width: 480px) {
+  .hero-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .hero-text p {
+    font-size: 0.95rem;
+  }
+}
+.filter-wrapper{
+  padding:26px 28px;
+  background:#ffffff;                 /* fundo branco */
+  border:5px solid #e3e7ee;            /* borda suave */
+}
+
+/* inputs e selects */
+.filter-bar select,
+.filter-bar input{
+  background:#ffffff;
+
+  height:46px;
+  font-size:13.5px;
+
+  background:#f9fafc;                 /* leve cinza */
+  border:1px solid #d5dbea;
+  color:#1f2937;                      /* texto escuro elegante */
+}
+
+/* placeholder */
+.filter-bar input::placeholder{
+  color:#8a94a6;
+}
+
+/* foco */
+.filter-bar select:focus,
+.filter-bar input:focus{
+  background:#ffffff;
+  border-color:#0649b6;               /* azul principal */
+  box-shadow:0 0 0 3px rgba(6,73,182,.15);
+}
+
+/* botão */
+.filter-bar button{
+  height:36px;
+
+  background:#0649b6;                 /* azul destaque */
+  color:#ffffff;
+
+  border-radius:50px;
+}
+
+.filter-bar button:hover{
+  background:#053b96;
+}
+.filter-bar{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr) auto;
+  gap:16px;
+}
+
+/* Telas grandes (monitores largos) */
+@media (min-width: 1400px) {
+  .filter-wrapper {
+    max-width: 1100px;
+  }
+
+  .filter-bar {
+    grid-template-columns: repeat(4, 1fr) auto;
+  }
+}
+
+/* Desktop padrão / notebook */
+@media (max-width: 1200px) {
+  .filter-wrapper {
+    max-width: 960px;
+  }
+
+  .filter-bar {
+    grid-template-columns: repeat(4, 1fr) auto;
+  }
+}
+
+/* Tablets paisagem */
+@media (max-width: 992px) {
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Tablets retrato */
+@media (max-width: 768px) {
+  .filter-wrapper {
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Smartphones grandes */
+@media (max-width: 576px) {
+  .filter-wrapper {
+    padding: 18px;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar button {
+    width: 100%;
+  }
+}
+
+/* Smartphones pequenos */
+@media (max-width: 360px) {
+  .filter-wrapper {
+    padding: 16px;
+  }
+
+  .filter-bar select,
+  .filter-bar input,
+  .filter-bar button {
+    height: 44px;
+    font-size: 13px;
+  }
+}
+/* ================================
+   TELAS GRANDES – FILTRO
+================================ */
+@media (min-width: 1200px) {
+
+  .filter-wrapper{
+    max-width: 1080px;          /* filtro mais largo */
+    padding: 30px 36px;         /* mais respiro interno */
+    border-radius: 22px;        /* bordas mais suaves */
+  }
+
+  .filter-bar{
+    gap: 18px;                  /* mais espaço entre campos */
+  }
+
+  .filter-bar select,
+  .filter-bar input{
+    height: 50px;               /* campos maiores */
+    font-size: 14px;
+    border-radius: 14px;        /* borda mais arredondada */
+  }
+
+  .filter-bar button{
+    height: 50px;
+    padding: 0 32px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+}
+
+/* Monitores ultra-wide */
+@media (min-width: 1600px) {
+
+  .filter-wrapper{
+    max-width: 1200px;
+    padding: 34px 42px;
+  }
+
+  .filter-bar select,
+  .filter-bar input,
+  .filter-bar button{
+    height: 52px;
+    font-size: 15px;
+  }
+}
+
+
+/* GRID */
+main{max-width:1200px;margin:50px auto;padding:0 20px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.results{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.results{grid-template-columns:1fr}}
+
+/* CARD */
+.property-card{
+  background:#fff;border-radius:16px;
+  overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.08);
+  cursor:pointer;transition:.25s
+}
+.property-card:hover{transform:translateY(-6px)}
+
+.media-box{aspect-ratio:16/9;position:relative}
+.media-box img{width:100%;height:100%;object-fit:cover}
+
+
+.situacao{
+  position:absolute;top:12px;right:12px;
+  background:#057924;color:#fff;
+  padding:6px 10px;border-radius:10px;
+  font-size:12px;font-weight:800
+}
+.dots{
+  position:absolute;bottom:10px;left:50%;
+  transform:translateX(-50%);display:flex;gap:6px
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,.6)
+}
+
+.card-body{padding:16px}
+.categoria{font-size:13px;font-weight:800;color:#1358b2}
+.card-body h4{margin:6px 0}
+.meta{font-size:13px;color:#556}
+
+.caracteristicas{
+  font-size:13px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.caracteristicas .item{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 8px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+/* Cores individuais */
+.caracteristicas .quarto{
+  background:#eef4ff;
+  color:#1358b2;
+}
+
+.caracteristicas .banho{
+  background:#e9f9f0;
+  color:#0a7a3c;
+}
+
+.caracteristicas .vaga{
+  background:#fff3e6;
+  color:#b35c00;
+}
+
+
+.card-bottom{
+  padding:12px 16px;border-top:1px solid #eee;
+  display:flex;justify-content:space-between
+}
+.price-box{
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+/* Preço */
+.price{
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--success);
+  white-space: nowrap; /* NÃO QUEBRA LINHA */
+}
+
+/* Mobile: centraliza */
+@media (max-width: 992px){
+  .price-box{
+    justify-content: center;
+  }
+}
+.ref-badge{
+  font-size:13px;font-weight:900;
+  background:#eef4ff;color:#000000;
+  padding:4px 10px;border-radius:8px
+}
+
+/* FOOTER */
+.footer{
+  background:#0c44b3fc;color:#fff;
+  padding:40px 20px;margin-top:60px
+}
+.footer-container{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:40px
+}
+.footer-logo-creci img{
+  width:90px;height:90px;border-radius:50%;object-fit:cover
+}
+.footer-col h3{font-size:20px;margin-bottom:10px}
+.footer-col p{margin:4px 0;font-size:15px}
+
+.footer-btn{
+  display:inline-block;padding:10px 18px;
+  background:#0ece27;color:#fff;border-radius:6px;
+  font-weight:700;text-decoration:none
+}
+.footer-btn:hover{background:#050606}
+
+.footer-copy{
+  text-align:center;margin-top:35px;padding-top:15px;
+  border-top:1px solid #fff;font-size:14px;opacity:.7
+}
+
+@media(max-width:768px){
+  .footer-container{grid-template-columns:1fr}
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <span class="material-icons-outlined menu-toggle" id="menuToggle">subject</span>
+
+  <div class="brand-center">
+    <img src="https://i.postimg.cc/hvTN0bc3/Whats_App_Image_2025_12_11_at_10_59_41_Photoroom.png" alt="Llopes Imóveis Logo">
+  </div>
+
+  <nav id="menu">
+    <a href="#">Início</a>
+    <a href="#">Imóveis</a>
+    <a href="#">Contato</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+
+    <div class="hero-text">
+      <h2>O Imóvel Dos Sonhos Está Aqui!</h2>
+      <p>Encontre o imóvel ideal para você.</p>
+    </div>
+ <!-- FILTRO ESTILO NOSSA TERRA -->
+    <div class="filter-wrapper">
+      <div class="filter-bar" role="region" aria-label="Filtro de busca">
+
+<div class="filter-bar" role="region" aria-label="Filtro de busca">
+    <select id="tipo" class="f-input" aria-label="Operação">
+      <option value="">Tipo</option>
+      <option value="venda">Comprar</option>
+      <option value="locacao">Alugar</option>
+    </select>
+
+    <input id="cidade" class="f-input" type="text" placeholder="Cidade ou Bairro">
+
+    <select name="tipo_imovel" id="tipo_imovel">
+      <option value="">categoria</option>
+      <option value="casa">Casa</option>
+      <option value="apartamento">Apartamento</option>
+      <option value="terreno">Terreno</option>
+      <option value="chacara">Chácara</option>
+      <option value="salao">Salão</option>
+      <option value="galpao">Galpão</option>
+      <option value="area">Área</option>
+      <option value="predio">Prédio</option>
+      <option value="sitio">Sítio</option>
+      <option value="fazenda">Fazenda</option>
+      <option value="condominio">Condomínio</option>
+      <option value="loja">Loja</option>
+      <option value="comercial">Comercial</option>
+      <option value="ponto_comercial">Ponto Comercial</option>
+      <option value="sobrado">Sobrado</option>
+      <option value="investimento">Investimento</option>
+    </select>
+
+    <select id="faixaValor">
+      <option value="">Selecione o Valor</option>
+      <option value="0-10000">Até R$ 10 mil</option>
+      <option value="10000-50000">R$ 10 mil a R$ 50 mil</option>
+      <option value="50000-100000">R$ 50 mil a R$ 100 mil</option>
+      <option value="100000-200000">R$ 100 mil a R$ 200 mil</option>
+      <option value="200000-300000">R$ 200 mil a R$ 300 mil</option>
+      <option value="300000-400000">R$ 300 mil a R$ 400 mil</option>
+      <option value="400000-500000">R$ 400 mil a R$ 500 mil</option>
+      <option value="500000-750000">R$ 500 mil a R$ 750 mil</option>
+      <option value="750000-1000000">R$ 750 mil a R$ 1 milhão</option>
+      <option value="1000000-2000000">R$ 1 milhão a R$ 2 milhões</option>
+      <option value="2000000-3000000">R$ 2 milhões a R$ 3 milhões</option>
+      <option value="3000000-5000000">R$ 3 milhões a R$ 5 milhões</option>
+      <option value="5000000-7000000">R$ 5 milhões a R$ 7 milhões</option>
+      <option value="7000000-10000000">R$ 7 milhões a R$ 10 milhões</option>
+      <option value="10000000-999999999">Acima de R$ 10 milhões</option>
+    </select>
+
+    <button id="btnApply">Buscar</button>
+</div>
+
+</div>
+</section>
+
+<main>
+  <div class="results" id="results"></div>
+  <p>Total de imóveis encontrados: <span id="countTotal">0</span></p>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-logo-creci">
+      <img src="https://i.postimg.cc/qvxYN53W/Chat-GPT-Image-11-de-dez-de-2025-23-59-09.png">
+    </div>
+
+    <div class="footer-col">
+      <h3>Contato</h3>
+      <p><strong>Lopes Corretor</strong></p>
+      <p>(73) 99984-1361</p>
+      <p>Email: lopes2lidorio@gmail.com</p>
+      <p><strong>Wellinton Lopes</strong></p>
+      <p>(73) 98165-4001</p>
+      <p>Atendimento: 8:30h às 17:30h</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Fale conosco</h3>
+      <a href="https://wa.me/5573999841361" class="footer-btn" target="_blank">Enviar Mensagem</a>
+    </div>
+
+  </div>
+
+  <div class="footer-copy">
+    © <span id="ano"></span> LLOPES CORRETOR — Todos os direitos reservados
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+/* ===============================
+   FIREBASE
+================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyCyk84DAxEU146zRampCP-wtzjQodTfCpk",
+  authDomain: "lopes-corretor-2160b.firebaseapp.com",
+  projectId: "lopes-corretor-2160b",
+  storageBucket: "lopes-corretor-2160b.firebasestorage.app",
+  messagingSenderId: "1024463686580",
+  appId: "1:1024463686580:web:9a4a34d18c91186fa6c0e1"
+};
+
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+signInAnonymously(auth).catch(() => {});
+
+/* ===============================
+   ELEMENTOS
+================================ */
+const resultsEl  = document.getElementById("results");
+const countTotal  = document.getElementById("countTotal");
+const btnApply   = document.getElementById("btnApply");
+const tipo       = document.getElementById("tipo");
+const cidade     = document.getElementById("cidade");
+const categoria = document.getElementById("tipo_imovel");
+const faixaValor = document.getElementById("faixaValor");
+
+let loaded = [];
+
+/* ===============================
+   HELPERS
+================================ */
+const money = v =>
+  v ? "R$ " + Number(v).toLocaleString("pt-BR") : "Sob consulta";
+
+const getFoto = i =>
+  (i.fotos && i.fotos[0]) || i.fotoPrincipal || "https://via.placeholder.com/900x600";
+/* ===============================
+   NAVEGAR PARA DETALHES
+================================ */
+function openDetalhes(id){
+  window.location.href = `detalhes.html?id=${encodeURIComponent(id)}`;
+}
+
+/* ===============================
+   RENDERIZAÇÃO DOS CARDS
+================================ */
+function render(items){
+  resultsEl.innerHTML = "";
+  countTotal.textContent = items.length;
+
+  if (!items.length) {
+    resultsEl.innerHTML = "<p>Nenhum imóvel encontrado.</p>";
+    return;
+  }
+
+  items.forEach(it => {
+    const card = document.createElement("div");
+    card.className = "property-card";
+card.onclick = () => openDetalhes(it.id);
+    card.innerHTML = `
+      <div class="media-box">
+        <img src="${getFoto(it)}">
+        ${it.tipo ? `<div class="situacao">${it.tipo}</div>` : ""}
+      </div>
+
+      <div class="card-body">
+        <span class="categoria">${it.categoria || ""}</span>
+        <h4>${it.titulo || "Imóvel"}</h4>
+     <div class="meta">${it.endereco || it.bairro || it.cidade || ""}</div>
+
+<div class="caracteristicas">
+  <span class="item quarto">🛏 ${it.quartos || 0}</span>
+  <span class="item banho">🛁 ${it.banheiros || 0}</span>
+  <span class="item vaga">🚗 ${it.vagas || 0}</span>
+</div>
+      <div class="card-bottom">
+        <span class="ref-badge">REF: ${it.ref || it.id}</span>
+        <div class="price">${money(it.preco)}</div>
+      </div>
+    `;
+
+    resultsEl.appendChild(card);
+  });
+}
+
+async function carregar(){
+  const q = query(collection(db, "imoveis"));
+  const snap = await getDocs(q);
+
+  loaded = snap.docs.map(d => ({
+    id: d.id,
+    ...d.data()
+  })).reverse();
+
+  render(loaded);
+}
+
+
+
+
+  btnApply.onclick = () => {
+
+  if (
+    !tipo.value &&
+    !cidade.value &&
+    !categoria.value &&
+    !faixaValor.value
+  ) {
+    render(loaded);
+    return;
+  }
+
+  let filtered = [...loaded];
+
+  function normalizar(txt) {
+    return (txt || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  // Venda ou Locação
+  if (tipo.value) {
+    filtered = filtered.filter(i =>
+      normalizar(i.tipo) === normalizar(tipo.value)
+    );
+  }
+
+  // Cidade ou Bairro
+  if (cidade.value) {
+    const termo = cidade.value.toLowerCase();
+    filtered = filtered.filter(i =>
+      (i.cidade || "").toLowerCase().includes(termo) ||
+      (i.titulo || "").toLowerCase().includes(termo)
+    );
+  }
+
+  // Tipo de imóvel
+     if (categoria.value) {
+  filtered = filtered.filter(i =>
+    normalizar(i.tipoImovel || i.categoria || "") === normalizar(categoria.value)
+  );
+}
+
+
+  // Faixa de valor
+  if (faixaValor.value) {
+    const [min, max] = faixaValor.value.split("-").map(Number);
+    filtered = filtered.filter(i =>
+      Number(i.preco) >= min && Number(i.preco) <= max
+    );
+  }
+
+    render(filtered);
+};
+
+carregar();
+
+}); // <-- FECHA o document.addEventListener
+</script>
+<script>
+const header = document.querySelector(".header");
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 80);
+});
+</script>
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+menuToggle.addEventListener("click", () => {
+  menu.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>
+
